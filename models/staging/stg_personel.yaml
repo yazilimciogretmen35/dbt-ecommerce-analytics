@@ -1,0 +1,28 @@
+
+version: 2
+
+models:
+  - name: stg_personel
+    description: "Personel verilerinin staging modeli"
+
+    columns:
+      - name: PERSONEL_ID
+        description: "Personelin benzersiz kimliği"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: AD
+        data_tests:
+          - not_null
+
+      - name: DEPARTMAN
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['IT', 'IK', 'FINANS']
+
+      - name: MAAS
+        data_tests:
+          - not_null

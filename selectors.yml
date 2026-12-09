@@ -1,0 +1,27 @@
+selectors:
+  - name: staging_models
+    description: Tum staging modellerini secer.
+    definition:
+      method: path
+      value: models/staging
+
+  - name: intermediate_models
+    description: Tum intermediate modellerini secer.
+    definition:
+      method: path
+      value: models/intermediate
+
+  - name: marts_models
+    description: Tum marts modellerini secer.
+    definition:
+      method: path
+      value: models/marts
+
+  - name: staging_and_intermediate
+    description: Staging ve intermediate modellerini secer.
+    definition:
+      union:
+        - method: path
+          value: models/staging
+        - method: path
+          value: models/intermediate

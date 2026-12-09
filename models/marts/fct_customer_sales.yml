@@ -1,0 +1,17 @@
+
+version: 2
+
+models:
+  - name: fct_customer_sales
+    description: "Müşteri bazında satış ve harcama analizi"
+
+    columns:
+      - name: CUSTOMER_ID
+        description: "Müşterinin benzersiz kimliği"
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: CUSTOMER_ID

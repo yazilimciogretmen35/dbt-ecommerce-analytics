@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_order_line_keys
+    description: Sipariş kalemleri için surrogate key üreten model.
+
+    columns:
+      - name: ORDER_LINE_SK
+        description: ORDER_ID ve ORDER_ITEM_ID kullanılarak oluşturulan benzersiz anahtar.
+        data_tests:
+          - unique
+          - not_null

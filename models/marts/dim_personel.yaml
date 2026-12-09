@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_personel
+    description: >
+      Personel bilgilerini içeren dimension tablosudur.
+      Personel bazında maaş ve departman bilgilerini
+      analiz etmek için kullanılır.
+
+    columns:
+      - name: PERSONEL_ID
+        description: "Her personeli benzersiz şekilde tanımlayan anahtar."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: AD
+        description: "Personelin adı."
+        data_tests:
+          - not_null
+
+      - name: DEPARTMAN
+        description: "Personelin bağlı olduğu departman."
+        data_tests:
+          - not_null
+
+      - name: MAAS
+        description: "Personelin maaş bilgisi."
+        data_tests:
+          - not_null
+
+      - name: MAAS_SEVIYESI
+        description: "Maaş tutarına göre belirlenen kategorik seviye."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                  values: ['DÜŞÜK', 'ORTA', 'YÜKSEK']

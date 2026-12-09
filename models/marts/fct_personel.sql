@@ -1,0 +1,10 @@
+{{ config(materialized='table') }}
+
+SELECT
+    DEPARTMAN,
+    COUNT(PERSONEL_ID) AS PERSONEL_SAYISI,
+    AVG(MAAS) AS ORTALAMA_MAAS,
+    MAX(MAAS) AS EN_YUKSEK_MAAS,
+    MIN(MAAS) AS EN_DUSUK_MAAS
+FROM {{ ref('stg_personel') }}
+GROUP BY DEPARTMAN

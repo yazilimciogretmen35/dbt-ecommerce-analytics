@@ -1,0 +1,6 @@
+SELECT
+    ORDER_ID,
+    CUSTOMER_ID,
+    ORDER_DATE,
+    UPPER(TRIM(STATUS)) AS STATUS
+FROM {{ source('raw', 'ORDERS') }}
