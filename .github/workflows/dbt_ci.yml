@@ -1,3 +1,4 @@
+
 name: dbt CI
 
 on:
@@ -22,7 +23,8 @@ jobs:
           python-version: "3.11"
 
       - name: Install dbt
-        run: pip install dbt-snowflake
+        run: |
+          python -m pip install dbt-core==1.12.6 dbt-snowflake==1.12.4
 
       - name: Create dbt profile
         run: |
@@ -33,15 +35,19 @@ jobs:
             outputs:
               dev:
                 type: snowflake
-                account: dummy
-                user: dummy
-                password: dummy
-                role: ACCOUNTADMIN
+                account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+                user: "{{ env_var('SNOWFLAKE_USER') }}"
+                password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+                role: SYSADMIN
                 database: DBT_EGITIM
                 warehouse: COMPUTE_WH
-                schema: PUBLIC
+                schema: STAGING
                 threads: 1
           EOF
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
 
       - name: Install dbt packages
         run: dbt deps
