@@ -49,10 +49,7 @@ jobs:
                 schema: STAGING
                 threads: 1
           EOF
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+       
 
       - name: Install dbt packages
         run: dbt deps
@@ -62,3 +59,6 @@ jobs:
 
       - name: Compile dbt project
         run: dbt compile --no-introspect
+
+      - name: Run dbt tests
+        run: dbt test
