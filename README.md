@@ -9,21 +9,11 @@ This project implements a modular ELT workflow in Snowflake. It applies dbt best
 The project combines e-commerce analytics models with personnel-related analytical models to demonstrate reusable data transformation and modeling techniques.
 
 ## Architecture
+The following diagram illustrates the project's ELT architecture, including data transformation layers, historical tracking, data quality checks, and CI automation.
+
+Power BI and Tableau are shown as potential downstream analytics tools. They are not currently integrated into this project.
 ![E-Commerce Analytics Engineering Architecture](architecture.png)
 
-```mermaid
-flowchart TD
-    A["RAW Sources in Snowflake"] --> B["STAGING"]
-    B --> C["INTERMEDIATE"]
-    C --> D["MARTS"]
-    E["Seed: Department Reference Data"] --> C
-    A --> F["dbt Snapshots"]
-    G["GitHub Repository"] --> H["GitHub Actions CI"]
-    H --> I["dbt deps"]
-    I --> J["dbt parse"]
-    J --> K["dbt compile"]
-    K --> L["dbt test"]
-```
 
 ### Data Layers
 
@@ -120,16 +110,17 @@ Snowflake credentials are stored as GitHub Actions Secrets rather than being har
 
 ## Getting Started
 
+
 ### Prerequisites
 
-- Python
-- dbt Core
-- dbt-snowflake adapter
+- Python 3.11 or later
+- dbt Core 1.12.6
+- dbt-snowflake 1.12.4
 - A Snowflake account with the required permissions
 
 ### Installation
 
-Install dbt:
+Install dbt Core and the Snowflake adapter:
 
 ```bash
 python -m pip install dbt-core==1.12.6 dbt-snowflake==1.12.4
@@ -143,11 +134,23 @@ dbt deps
 
 Configure your Snowflake connection in your local dbt profile (`profiles.yml`).
 
-Validate the project:
+### Project Validation
+
+Check the Snowflake connection:
 
 ```bash
 dbt debug
+```
+
+Parse the dbt project:
+
+```bash
 dbt parse
+```
+
+Compile SQL models:
+
+```bash
 dbt compile
 ```
 
@@ -157,7 +160,7 @@ Run data quality tests:
 dbt test
 ```
 
-**Important:** Running models, snapshots, seeds, or tests can execute queries in Snowflake and consume warehouse credits. Review your target and warehouse settings before execution.
+**Important:** Commands that execute queries against Snowflake may consume warehouse credits. Review your target and warehouse settings before running models, snapshots, seeds, or tests.
 
 ## Skills Demonstrated
 
