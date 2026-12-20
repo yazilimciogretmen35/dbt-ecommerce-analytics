@@ -1,103 +1,53 @@
-# E-Commerce Analytics Engineering Project
+# E-Commerce Analytics Engineering with Snowflake & dbt
 
-An end-to-end analytics engineering portfolio project built with **Snowflake, dbt, SQL, and Git**.
-
-This project demonstrates how raw e-commerce data can be transformed into reliable, tested, and analytics-ready data models using modern analytics engineering practices.
+An end-to-end Analytics Engineering portfolio project demonstrating how raw business data can be transformed into structured, tested, and analytics-ready data models using **Snowflake, dbt Core, SQL, and GitHub Actions**.
 
 ## Project Overview
 
-The project follows a modular ELT architecture. Data is organized into multiple layers to separate raw source data, transformations, and business-facing analytical models.
+This project implements a modular ELT workflow in Snowflake. It applies dbt best practices to organize transformations, maintain data quality, track historical changes, and prepare analytical models for downstream reporting and business intelligence.
 
-### Data Architecture
+The project combines e-commerce analytics models with personnel-related analytical models to demonstrate reusable data transformation and modeling techniques.
 
-```text
-RAW
- │
- ▼
-STAGING
- │
- ▼
-INTERMEDIATE
- │
- ▼
-MARTS
+## Architecture
+
+```mermaid
+flowchart TD
+    A["RAW Sources in Snowflake"] --> B["STAGING"]
+    B --> C["INTERMEDIATE"]
+    C --> D["MARTS"]
+    E["Seed: Department Reference Data"] --> C
+    A --> F["dbt Snapshots"]
+    G["GitHub Repository"] --> H["GitHub Actions CI"]
+    H --> I["dbt deps"]
+    I --> J["dbt parse"]
+    J --> K["dbt compile"]
+    K --> L["dbt test"]
 ```
 
-- **RAW:** Source tables loaded into Snowflake.
-- **STAGING:** Initial cleaning, renaming, and standardization.
-- **INTERMEDIATE:** Business logic, joins, and reusable transformations.
-- **MARTS:** Analytical models designed for reporting and business intelligence.
+### Data Layers
 
-## Technology Stack
-
-| Technology | Purpose |
+| Layer | Purpose |
 |---|---|
-| Snowflake | Cloud data warehouse |
-| dbt Core | Data transformation and modeling |
-| SQL | Data manipulation and transformation |
-| Git | Version control |
-| GitHub | Source code management and portfolio |
+| RAW | Source data stored in Snowflake |
+| STAGING | Initial cleaning, renaming, casting, and standardization |
+| INTERMEDIATE | Reusable transformations, joins, and business logic |
+| MARTS | Final analytical models for reporting and BI |
 
-## Key Features
+## Project Implementation
+
+The current project contains:
+
+- **16 dbt models**
+- **2 dbt snapshots**
+- **1 seed**
+- **18 data tests**
+- **5 declared sources**
 
 ### 1. Data Modeling
-- Modular SQL models using `ref()`.
-- Staging, intermediate, and marts layers.
-- Fact and dimension modeling.
-- Reusable transformations.
 
-### 2. Incremental Models
-- Incremental materialization in Snowflake.
-- MERGE-based data updates.
-- Unique key configuration.
-- Lookback window for handling recent late-arriving records.
+The project uses modular SQL models and dbt's `ref()` and `source()` functions to manage dependencies and transformations.
 
-### 3. Snapshots and SCD Type 2
-- dbt snapshots.
-- Historical tracking of customer changes.
-- Timestamp and check-based snapshot strategies.
-- Slowly Changing Dimension Type 2 concepts.
-
-### 4. Data Quality and Testing
-- `not_null` tests.
-- `unique` tests.
-- `relationships` tests.
-- Source freshness monitoring.
-
-### 5. Advanced dbt Features
-- Custom macros.
-- `dbt_utils` package.
-- Surrogate key generation.
-- Dynamic column selection with `dbt_utils.star`.
-- Custom schema generation.
-- Model selectors.
-- Seeds and seed-based reference data.
-
-## Project Structure
-
-```text
-dbt-ecommerce-analytics/
-│
-├── analyses/
-├── macros/
-├── models/
-│   ├── staging/
-│   ├── intermediate/
-│   └── marts/
-├── seeds/
-├── snapshots/
-├── tests/
-│
-├── dbt_project.yml
-├── packages.yml
-├── package-lock.yml
-├── selectors.yml
-└── README.md
-```
-
-## Example Analytical Models
-
-Some of the analytical models developed in this project include:
+Examples of analytical models:
 
 - `fct_sales`
 - `fct_customer_sales`
@@ -105,7 +55,67 @@ Some of the analytical models developed in this project include:
 - `fct_personel`
 - `dim_personel`
 
-These models demonstrate fact and dimension modeling, aggregation, and analytical transformations.
+### 2. Historical Data Tracking
+
+Two dbt snapshots demonstrate historical change tracking:
+
+- `customer_snapshot`
+- `customer_timestamp_snapshot`
+
+These implement snapshot strategies to preserve historical customer information and demonstrate Slowly Changing Dimension Type 2 (SCD Type 2) concepts.
+
+### 3. Data Quality
+
+The project includes 18 data tests using dbt testing capabilities, including:
+
+- `not_null`
+- `unique`
+- `relationships`
+- `accepted_values`
+
+Source freshness checks are also configured to monitor the freshness of source data.
+
+### 4. Advanced dbt Features
+
+The project also demonstrates:
+
+- Reusable SQL transformations
+- Custom macros
+- `dbt_utils`
+- Surrogate key generation
+- Dynamic column selection
+- Seeds for reference data
+- Model selectors
+- Custom schema generation
+
+## CI Automation with GitHub Actions
+
+A GitHub Actions workflow automatically validates the dbt project when code is pushed to the `main` branch or a pull request targets `main`.
+
+The CI workflow includes:
+
+1. Installing dbt Core and the Snowflake adapter
+2. Installing dbt dependencies
+3. Running `dbt parse`
+4. Running `dbt compile --no-introspect`
+5. Running `dbt test`
+
+Snowflake credentials are stored as GitHub Actions Secrets rather than being hardcoded in the repository.
+
+**Note:** The current implementation covers Continuous Integration (CI). Automated deployment to a separate Production environment (CD) has not yet been configured.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Snowflake | Cloud data warehouse |
+| dbt Core | Data transformation and modeling |
+| dbt-snowflake | Snowflake adapter |
+| SQL | Data transformation |
+| Jinja | Reusable dbt logic and templating |
+| Git | Version control |
+| GitHub | Source code management |
+| GitHub Actions | Continuous Integration |
 
 ## Getting Started
 
@@ -114,14 +124,14 @@ These models demonstrate fact and dimension modeling, aggregation, and analytica
 - Python
 - dbt Core
 - dbt-snowflake adapter
-- Snowflake account
+- A Snowflake account with the required permissions
 
 ### Installation
 
-Install dbt Core and the Snowflake adapter:
+Install dbt:
 
 ```bash
-pip install dbt-core dbt-snowflake
+python -m pip install dbt-core==1.12.6 dbt-snowflake==1.12.4
 ```
 
 Install project dependencies:
@@ -130,20 +140,14 @@ Install project dependencies:
 dbt deps
 ```
 
-Configure your Snowflake connection in your local dbt `profiles.yml` file.
+Configure your Snowflake connection in your local dbt profile (`profiles.yml`).
 
-### Run the Project
-
-Check the connection:
+Validate the project:
 
 ```bash
 dbt debug
-```
-
-Run models:
-
-```bash
-dbt run
+dbt parse
+dbt compile
 ```
 
 Run data quality tests:
@@ -152,24 +156,25 @@ Run data quality tests:
 dbt test
 ```
 
-Build models and run tests:
+**Important:** Running models, snapshots, seeds, or tests can execute queries in Snowflake and consume warehouse credits. Review your target and warehouse settings before execution.
 
-```bash
-dbt build
-```
+## Skills Demonstrated
 
-## Learning Objectives
+- Analytics Engineering
+- ELT architecture
+- Snowflake data warehousing
+- dbt Core and dbt-snowflake
+- Modular SQL transformations
+- Dimensional modeling
+- Data quality testing
+- SCD Type 2 and historical tracking
+- Git and GitHub
+- CI automation with GitHub Actions
+- Secure credential management
 
-This project was developed to gain practical experience in:
+## Project Status
 
-- Modern ELT workflows.
-- Cloud data warehousing with Snowflake.
-- Analytics engineering with dbt.
-- Dimensional data modeling.
-- Incremental data processing.
-- Historical data tracking with snapshots.
-- Data quality and testing.
-- Version control with Git and GitHub.
+The project has an implemented dbt transformation workflow and an automated CI validation process. Production deployment and a separate Production environment are potential future enhancements.
 
 ## Author
 
@@ -177,8 +182,8 @@ This project was developed to gain practical experience in:
 
 Analytics Engineering | SQL | Snowflake | dbt | Power BI
 
-GitHub: [@yazilimciogretmen35](https://github.com/yazilimciogretmen35)
+[GitHub Profile](https://github.com/yazilimciogretmen35)
 
 ---
 
-*This repository is an evolving portfolio project. New models and analytics engineering practices will be added as the project develops.*
+This repository is an evolving portfolio project focused on practical Analytics Engineering skills and modern data transformation practices.
