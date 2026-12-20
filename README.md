@@ -9,6 +9,7 @@ This project implements a modular ELT workflow in Snowflake. It applies dbt best
 The project combines e-commerce analytics models with personnel-related analytical models to demonstrate reusable data transformation and modeling techniques.
 
 ## Architecture
+![E-Commerce Analytics Engineering Architecture](architecture.png)
 
 ```mermaid
 flowchart TD
